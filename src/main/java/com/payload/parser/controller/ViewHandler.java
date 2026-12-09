@@ -47,7 +47,7 @@ public class ViewHandler {
 
     // Only known articles match; any other /blog/... URL falls through to the 404 page.
     // The files live in /articles/ so the forward doesn't match this mapping again.
-    @GetMapping("/blog/{slug:what-is-json|open-json-in-excel|what-is-jwt|json-schema-validation|xml-to-json-conversion|large-json-files}")
+    @GetMapping("/blog/{slug:what-is-json|open-json-in-excel|what-is-jwt|json-schema-validation|xml-to-json-conversion|large-json-files|what-is-xml|yaml-vs-json|cron-expression-guide|sql-formatting-best-practices}")
     public String article(@PathVariable String slug) {
         return "/articles/" + slug + ".html";
     }
@@ -61,6 +61,11 @@ public class ViewHandler {
     @GetMapping("/privacy")
     public String  privacy(){
         return "privacy.html";
+    }
+
+    @GetMapping("/terms")
+    public String terms() {
+        return "terms.html";
     }
 
     @GetMapping("/contact")

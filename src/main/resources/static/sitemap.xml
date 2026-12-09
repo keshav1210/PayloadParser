@@ -53,7 +53,8 @@
   <url><loc>https://jsonxmleditor.com/mapper</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/learnings</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/share</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://jsonxmleditor.com/privacy</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://jsonxmleditor.com/privacy</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://jsonxmleditor.com/terms</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://jsonxmleditor.com/contact</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/json-to-java</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/json-to-typescript</loc><lastmod>2026-10-22</lastmod></url>
@@ -61,7 +62,11 @@
   <url><loc>https://jsonxmleditor.com/json-to-go</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/json-to-csharp</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/json-to-kotlin</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://jsonxmleditor.com/blogs</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://jsonxmleditor.com/blogs</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://jsonxmleditor.com/blog/what-is-xml</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://jsonxmleditor.com/blog/yaml-vs-json</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://jsonxmleditor.com/blog/cron-expression-guide</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://jsonxmleditor.com/blog/sql-formatting-best-practices</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://jsonxmleditor.com/blog/what-is-json</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/blog/open-json-in-excel</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://jsonxmleditor.com/blog/what-is-jwt</loc><lastmod>2026-10-22</lastmod></url>

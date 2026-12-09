@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is XML? Full Form, Syntax Rules, Attributes and Examples</title>
+  <meta name="description" content="XML stands for Extensible Markup Language. Learn XML syntax rules, elements vs attributes, namespaces, escaping, and how XML compares with JSON.">
+  <link rel="canonical" href="https://jsonxmleditor.com/blog/what-is-xml">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:modified_time" content="2026-12-05">
+  <meta property="og:site_name" content="JSON XML Editor">
+  <meta property="og:title" content="What is XML? Full form, syntax rules and examples">
+  <meta property="og:description" content="XML stands for Extensible Markup Language. Learn XML syntax rules, elements vs attributes, namespaces, escaping, and how XML compares with JSON.">
+  <meta property="og:url" content="https://jsonxmleditor.com/blog/what-is-xml">
+  <meta property="og:image" content="https://jsonxmleditor.com/og/learnings.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What is XML? Full form, syntax rules and examples">
+  <meta name="twitter:description" content="XML stands for Extensible Markup Language. Learn XML syntax rules, elements vs attributes, namespaces, escaping, and how XML compares with JSON.">
+  <meta name="twitter:image" content="https://jsonxmleditor.com/og/learnings.png">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#111317">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/css/site.css?v=6">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPTNYNJB94"></script>
+  <script>
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-LPTNYNJB94');
+    }
+  </script>
+  <script src="/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="/css/theme-light.css?v=1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "What is XML? Full form, syntax rules and examples",
+      "description": "XML stands for Extensible Markup Language. Learn XML syntax rules, elements vs attributes, namespaces, escaping, and how XML compares with JSON.",
+      "url": "https://jsonxmleditor.com/blog/what-is-xml",
+      "mainEntityOfPage": "https://jsonxmleditor.com/blog/what-is-xml",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "XML",
+      "image": "https://jsonxmleditor.com/og/learnings.png",
+      "author": {
+        "@type": "Organization",
+        "name": "JSON XML Editor",
+        "url": "https://jsonxmleditor.com/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "JSON XML Editor",
+        "url": "https://jsonxmleditor.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://jsonxmleditor.com/favicon.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jsonxmleditor.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jsonxmleditor.com/blogs" },
+        { "@type": "ListItem", "position": 3, "name": "What is XML?", "item": "https://jsonxmleditor.com/blog/what-is-xml" }
+      ]
+    }
+  ]
+}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5032122226113408"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="header"></div>
+
+<main class="page page-narrow">
+  <nav class="meta" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blogs">Blog</a> › XML</nav>
+  <section class="page-hero" style="text-align:left;padding-bottom:28px;">
+    <h1>What is XML? Full form, syntax rules and examples</h1>
+    <p class="meta" style="margin:0;">Published 5 December 2026 · 6 min read · By the <a href="/about">JSON XML Editor</a> team</p>
+  </section>
+
+  <article class="prose">
+    <p><strong>XML stands for Extensible Markup Language.</strong> Defined by the <a href="https://www.w3.org/TR/xml/" target="_blank" rel="noopener">W3C XML 1.0 specification</a>, it is a plain-text format that uses custom opening and closing tags to describe structured data and documents. Unlike HTML, which has fixed tags like <code>&lt;p&gt;</code> and <code>&lt;table&gt;</code> for display, XML lets you invent tags such as <code>&lt;invoice&gt;</code> or <code>&lt;orderItem&gt;</code> to represent meaning.</p>
+    <p>Even though JSON dominates modern REST APIs, XML remains essential in SOAP web services, Maven (<code>pom.xml</code>), Android layouts, SVG vector graphics, Microsoft Office files (<code>.docx</code>, <code>.xlsx</code>), RSS feeds, sitemaps, and banking or healthcare messaging standards.</p>
+
+    <h2>An XML example</h2>
+    <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;order id=&quot;ORD-4092&quot; currency=&quot;USD&quot;&gt;
+  &lt;customer&gt;
+    &lt;name&gt;Ada Lovelace&lt;/name&gt;
+    &lt;verified&gt;true&lt;/verified&gt;
+  &lt;/customer&gt;
+  &lt;items&gt;
+    &lt;item sku=&quot;BK-101&quot; qty=&quot;2&quot;&gt;Analytical Engine Manual&lt;/item&gt;
+    &lt;item sku=&quot;INK-04&quot; qty=&quot;1&quot; /&gt;
+  &lt;/items&gt;
+&lt;/order&gt;</code></pre>
+    <p>Notice the parts of this document:</p>
+    <ul>
+      <li><strong>Prolog:</strong> <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code> declares the XML version and character encoding.</li>
+      <li><strong>Root element:</strong> <code>&lt;order&gt;...&lt;/order&gt;</code> wraps the entire file.</li>
+      <li><strong>Attributes:</strong> <code>id="ORD-4092"</code> and <code>currency="USD"</code> attach metadata inside the start tag.</li>
+      <li><strong>Self-closing tag:</strong> <code>&lt;item ... /&gt;</code> represents an element with no inner text or children.</li>
+    </ul>
+
+    <h2>Rules that make XML well-formed</h2>
+    <p>An XML parser rejects a document immediately if it is not <em>well-formed</em>. Unlike browsers parsing forgiving HTML, XML parsers enforce strict rules:</p>
+    <ol>
+      <li><strong>One root element:</strong> every document must have a single top-level tag containing everything else.</li>
+      <li><strong>Every tag must close:</strong> <code>&lt;name&gt;Ada&lt;/name&gt;</code> or self-closing <code>&lt;br/&gt;</code>. Unclosed tags fail immediately.</li>
+      <li><strong>Proper nesting:</strong> <code>&lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt;</code> is illegal; child tags must close before their parent closes.</li>
+      <li><strong>Case sensitivity:</strong> <code>&lt;Order&gt;</code> and <code>&lt;/order&gt;</code> do not match.</li>
+      <li><strong>Quoted attribute values:</strong> <code>id=42</code> is invalid; always write <code>id="42"</code> or <code>id='42'</code>.</li>
+      <li><strong>Escape reserved characters:</strong> literal <code>&lt;</code> and <code>&amp;</code> in text must be escaped as entities.</li>
+    </ol>
+    <p>When an API rejects a payload, paste it into the <a href="/xml-parser">XML formatter &amp; validator</a> to highlight the exact line where a tag was left open or mismatched.</p>
+
+    <h2>XML entity escaping</h2>
+    <p>Five characters have special meaning in XML markup and must be written as entities inside text or attributes:</p>
+    <table>
+      <thead><tr><th>Character</th><th>Entity</th><th>Where needed</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;</code></td><td><code>&amp;lt;</code></td><td>Always in text and attributes</td></tr>
+        <tr><td><code>&amp;</code></td><td><code>&amp;amp;</code></td><td>Always in text and attributes</td></tr>
+        <tr><td><code>&gt;</code></td><td><code>&amp;gt;</code></td><td>Recommended in text, required after <code>]]</code></td></tr>
+        <tr><td><code>&quot;</code></td><td><code>&amp;quot;</code></td><td>Inside double-quoted attributes</td></tr>
+        <tr><td><code>&#39;</code></td><td><code>&amp;apos;</code></td><td>Inside single-quoted attributes</td></tr>
+      </tbody>
+    </table>
+    <p>For blocks of code or HTML snippets inside XML, a <code>&lt;![CDATA[ ... ]]&gt;</code> section avoids escaping every angle bracket and ampersand.</p>
+
+    <h2>Elements vs attributes</h2>
+    <p>A frequent design question in XML is whether a value belongs in an attribute (<code>&lt;user role="admin"&gt;</code>) or a child element (<code>&lt;role&gt;admin&lt;/role&gt;</code>). A practical rule of thumb:</p>
+    <ul>
+      <li>Use <strong>attributes</strong> for short metadata such as IDs, units, language codes, or flags.</li>
+      <li>Use <strong>child elements</strong> for actual payload data, multi-line text, or values that may repeat or grow nested structure later.</li>
+    </ul>
+
+    <h2>Namespaces prevent tag collisions</h2>
+    <p>When two vocabularies share a tag name (for instance <code>&lt;table&gt;</code> in HTML vs furniture inventory), XML namespaces attach a URI with <code>xmlns</code>:</p>
+    <pre><code>&lt;soap:Envelope xmlns:soap=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot;&gt;
+  &lt;soap:Body&gt;
+    &lt;m:GetPrice xmlns:m=&quot;https://example.com/stock&quot;&gt;
+      &lt;m:Symbol&gt;ACME&lt;/m:Symbol&gt;
+    &lt;/m:GetPrice&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</code></pre>
+
+    <h2>Well-formed vs valid XML</h2>
+    <p><strong>Well-formed</strong> means the syntax obeys XML rules. <strong>Valid</strong> goes one step further: the document also matches a formal schema such as an <strong>XSD</strong> (XML Schema Definition) that specifies required elements, order, and data types like integers or dates.</p>
+
+    <div class="notice">
+      <p><strong>Try it:</strong> <a href="/xml-parser">XML Formatter &amp; Validator</a> · <a href="/xml-to-json">XML to JSON</a> · <a href="/json-to-xml">JSON to XML</a>. Free, no sign-up.</p>
+    </div>
+
+    <h2>More articles</h2>
+    <ul>
+      <li><a href="/blog/xml-to-json-conversion">XML to JSON conversion: the decisions that matter</a></li>
+      <li><a href="/blog/what-is-json">What is JSON? Full form, syntax rules and examples</a></li>
+      <li><a href="/blog/yaml-vs-json">YAML vs JSON: differences, pitfalls and when to use each</a></li>
+    </ul>
+  </article>
+</main>
+
+<div id="footer"></div>
+<script src="/js/layout-loader.js?v=17"></script>
+</body>
+</html>

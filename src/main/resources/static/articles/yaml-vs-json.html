@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAML vs JSON: Differences, Pitfalls and When to Use Which</title>
+  <meta name="description" content="Compare YAML and JSON side by side: syntax, comments, data types, anchors, the Norway bug, performance, and how to pick the right format.">
+  <link rel="canonical" href="https://jsonxmleditor.com/blog/yaml-vs-json">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="article:modified_time" content="2026-12-05">
+  <meta property="og:site_name" content="JSON XML Editor">
+  <meta property="og:title" content="YAML vs JSON: differences, pitfalls and when to use which">
+  <meta property="og:description" content="Compare YAML and JSON side by side: syntax, comments, data types, anchors, the Norway bug, performance, and how to pick the right format.">
+  <meta property="og:url" content="https://jsonxmleditor.com/blog/yaml-vs-json">
+  <meta property="og:image" content="https://jsonxmleditor.com/og/learnings.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YAML vs JSON: differences, pitfalls and when to use which">
+  <meta name="twitter:description" content="Compare YAML and JSON side by side: syntax, comments, data types, anchors, the Norway bug, performance, and how to pick the right format.">
+  <meta name="twitter:image" content="https://jsonxmleditor.com/og/learnings.png">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#111317">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/css/site.css?v=6">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LPTNYNJB94"></script>
+  <script>
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-LPTNYNJB94');
+    }
+  </script>
+  <script src="/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="/css/theme-light.css?v=1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "YAML vs JSON: differences, pitfalls and when to use which",
+      "description": "Compare YAML and JSON side by side: syntax, comments, data types, anchors, the Norway bug, performance, and how to pick the right format.",
+      "url": "https://jsonxmleditor.com/blog/yaml-vs-json",
+      "mainEntityOfPage": "https://jsonxmleditor.com/blog/yaml-vs-json",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "YAML",
+      "image": "https://jsonxmleditor.com/og/learnings.png",
+      "author": {
+        "@type": "Organization",
+        "name": "JSON XML Editor",
+        "url": "https://jsonxmleditor.com/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "JSON XML Editor",
+        "url": "https://jsonxmleditor.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://jsonxmleditor.com/favicon.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://jsonxmleditor.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jsonxmleditor.com/blogs" },
+        { "@type": "ListItem", "position": 3, "name": "YAML vs JSON", "item": "https://jsonxmleditor.com/blog/yaml-vs-json" }
+      ]
+    }
+  ]
+}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5032122226113408"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="header"></div>
+
+<main class="page page-narrow">
+  <nav class="meta" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blogs">Blog</a> › YAML</nav>
+  <section class="page-hero" style="text-align:left;padding-bottom:28px;">
+    <h1>YAML vs JSON: differences, pitfalls and when to use which</h1>
+    <p class="meta" style="margin:0;">Published 5 December 2026 · 6 min read · By the <a href="/about">JSON XML Editor</a> team</p>
+  </section>
+
+  <article class="prose">
+    <p>YAML and JSON represent the same basic data structures—key/value maps, lists, strings, numbers, booleans, and null—yet they optimize for completely different readers. In fact, <strong>YAML 1.2 is officially a superset of JSON</strong>: every valid JSON file is technically valid YAML 1.2 too.</p>
+    <p>Still, choosing the wrong one causes real pain: hand-editing huge JSON config files without comments is frustrating, while shipping YAML over an HTTP API introduces whitespace fragility and unexpected type coercion.</p>
+
+    <h2>Side-by-side comparison</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>JSON</th><th>YAML</th></tr></thead>
+      <tbody>
+        <tr><td>Syntax style</td><td>Braces <code>{}</code>, brackets <code>[]</code>, commas</td><td>Indentation with spaces and hyphens</td></tr>
+        <tr><td>Comments</td><td>Not allowed</td><td>Allowed with <code>#</code></td></tr>
+        <tr><td>Multi-line strings</td><td>Single line with <code>\n</code> escapes</td><td>Readable blocks with <code>|</code> or <code>&gt;</code></td></tr>
+        <tr><td>Anchors &amp; reuse</td><td>No</td><td>Yes (<code>&amp;anchor</code>, <code>*alias</code>, <code>&lt;&lt;</code>)</td></tr>
+        <tr><td>Parsing speed</td><td>Very fast (native in browsers &amp; runtimes)</td><td>Slower, larger grammar</td></tr>
+        <tr><td>Typical use</td><td>APIs, browser storage, data interchange</td><td>Kubernetes, Docker Compose, GitHub Actions, Spring Boot</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The same data in both formats</h2>
+    <p><strong>JSON:</strong></p>
+    <pre><code>{
+  &quot;service&quot;: &quot;billing-api&quot;,
+  &quot;port&quot;: 8080,
+  &quot;features&quot;: [&quot;webhooks&quot;, &quot;invoices&quot;]
+}</code></pre>
+    <p><strong>YAML:</strong></p>
+    <pre><code># Service configuration
+service: billing-api
+port: 8080
+features:
+  - webhooks
+  - invoices</code></pre>
+
+    <h2>YAML pitfalls that catch developers out</h2>
+    <h3>1. The "Norway problem" (YAML 1.1 booleans)</h3>
+    <p>Under older YAML 1.1 parsers (still used in Docker Compose and Python's PyYAML), unquoted words like <code>yes</code>, <code>no</code>, <code>on</code>, <code>off</code>, <code>y</code>, and <code>n</code> parse as booleans rather than strings. A list of country codes containing <code>NO</code> (Norway) quietly turns into <code>false</code>. Always quote codes, version numbers like <code>3.10</code> (which otherwise becomes <code>3.1</code>), and octal-looking values like <code>0755</code>.</p>
+
+    <h3>2. Tabs break YAML indentation</h3>
+    <p>YAML strictly forbids tab characters for indentation. Mixing spaces and tabs in a CI pipeline or Kubernetes manifest produces a parser error that can look invisible in a plain editor.</p>
+
+    <h3>3. Anchors and merge keys in Kubernetes or OpenAPI</h3>
+    <p>YAML lets you define reusable blocks with <code>&amp;defaults</code> and merge them using <code>&lt;&lt;: *defaults</code>. When converting YAML to JSON for tools that don't understand YAML natively, make sure your converter expands anchors properly—like the <a href="/yaml-to-json">YAML to JSON converter</a> on this site.</p>
+
+    <h2>When to choose JSON</h2>
+    <ul>
+      <li><strong>REST / HTTP APIs and webhooks:</strong> faster, unambiguous, and supported natively by <code>JSON.parse()</code> everywhere.</li>
+      <li><strong>Machine-generated data exports:</strong> logs, telemetry, and database dumps don't need comments or pretty indentation.</li>
+      <li><strong>Untrusted external input:</strong> JSON's tiny grammar avoids YAML parser vulnerabilities such as arbitrary object instantiation in legacy loaders.</li>
+    </ul>
+
+    <h2>When to choose YAML</h2>
+    <ul>
+      <li><strong>Human-maintained configuration:</strong> Kubernetes manifests, Ansible playbooks, GitHub Actions workflows, and Spring Boot <code>application.yml</code>.</li>
+      <li><strong>Files that need inline documentation:</strong> <code># comments</code> explain <em>why</em> a timeout or flag is set.</li>
+      <li><strong>Multi-line scripts embedded in config:</strong> shell commands inside CI jobs read cleanly with YAML block scalars (<code>|</code>).</li>
+    </ul>
+
+    <div class="notice">
+      <p><strong>Try it:</strong> <a href="/yaml-to-json">YAML to JSON</a> · <a href="/json-to-yaml">JSON to YAML</a> · <a href="/yaml-converter">YAML Validator &amp; Properties Converter</a>. Free, no sign-up.</p>
+    </div>
+
+    <h2>More articles</h2>
+    <ul>
+      <li><a href="/blog/what-is-json">What is JSON? Full form, syntax rules and examples</a></li>
+      <li><a href="/blog/what-is-xml">What is XML? Full form, syntax rules and examples</a></li>
+      <li><a href="/blog/json-schema-validation">JSON Schema validation: a practical guide</a></li>
+    </ul>
+  </article>
+</main>
+
+<div id="footer"></div>
+<script src="/js/layout-loader.js?v=17"></script>
+</body>
+</html>

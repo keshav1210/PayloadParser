@@ -30,17 +30,16 @@ public class CaffeineRateLimiterFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
 
-        // Keep-alive and uptime pings, and static files: no rate limit, no cookie. A Set-Cookie header
-        // would stop Cloudflare and browsers from caching CSS, scripts and images.
-        if ("/ping".equals(req.getRequestURI()) || StaticCacheFilter.isStaticAsset(req.getRequestURI())) {
+        // Keep-alive pings, verification/crawler metadata, and static files: no rate limit, no cookie.
+        // A Set-Cookie header would stop Cloudflare and browsers from caching assets, ads.txt, or sitemaps.
+        String apiPath = req.getRequestURI();
+        if ("/ping".equals(apiPath) || StaticCacheFilter.isStaticAsset(apiPath) || isPublicMetadataFile(apiPath)) {
             chain.doFilter(request, response);
             return;
         }
 
         // USE COOKIE BASED CLIENT ID (Anonymous Unique User)
         String clientId = getClientId(req, res);
-
-        String apiPath = req.getRequestURI();
 
         // Per Client + Per API
         String cacheKey = clientId + ":" + apiPath;
@@ -107,6 +106,14 @@ public class CaffeineRateLimiterFilter implements Filter {
         response.addCookie(cookie);
 
         return newClientId;
+    }
+
+    static boolean isPublicMetadataFile(String path) {
+        return "/ads.txt".equals(path)
+                || "/robots.txt".equals(path)
+                || "/sitemap.xml".equals(path)
+                || "/74851402020bce483b0ce3d0bcf0e51f.txt".equals(path)
+                || "/google67c23b51d246eb4c.html".equals(path);
     }
 
 }

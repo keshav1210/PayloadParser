@@ -9,6 +9,13 @@ Disallow: /429
 # Article files are served at /blog/<slug>; block the duplicate file URLs
 Disallow: /articles/
 
+# Explicitly allow Google AdSense and Ads crawlers
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
 # Block AI training crawlers
 User-agent: GPTBot
 Disallow: /
