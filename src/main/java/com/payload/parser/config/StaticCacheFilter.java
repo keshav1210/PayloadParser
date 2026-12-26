@@ -54,9 +54,10 @@ public class StaticCacheFilter extends OncePerRequestFilter {
         return "Cache-Control".equalsIgnoreCase(name) || "Pragma".equalsIgnoreCase(name) || "Expires".equalsIgnoreCase(name);
     }
 
-    /** CSS, scripts, images and fonts: never personal, never HTML pages. */
+    /** CSS, scripts, images, fonts, and crawler/verification files: never personal, never HTML pages. */
     static boolean isStaticAsset(String path) {
         return path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/og/")
+                || "/ads.txt".equals(path) || "/robots.txt".equals(path) || "/sitemap.xml".equals(path)
                 || path.matches("^/[^?]*\\.(png|svg|ico|jpg|jpeg|webp|gif|woff2?|ttf)$");
     }
 }

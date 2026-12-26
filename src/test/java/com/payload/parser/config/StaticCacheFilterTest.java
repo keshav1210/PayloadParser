@@ -38,6 +38,9 @@ class StaticCacheFilterTest {
         assertEquals(StaticCacheFilter.UNVERSIONED, run("/css/style.css", null).getHeader("Cache-Control"));
         assertEquals(StaticCacheFilter.UNVERSIONED, run("/og/home.png", null).getHeader("Cache-Control"));
         assertEquals(StaticCacheFilter.UNVERSIONED, run("/js/app.js", "dev=1").getHeader("Cache-Control"));
+        assertEquals(StaticCacheFilter.UNVERSIONED, run("/ads.txt", null).getHeader("Cache-Control"));
+        assertEquals(StaticCacheFilter.UNVERSIONED, run("/robots.txt", null).getHeader("Cache-Control"));
+        assertEquals(StaticCacheFilter.UNVERSIONED, run("/sitemap.xml", null).getHeader("Cache-Control"));
     }
 
     @Test
